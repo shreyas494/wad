@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PICT Clubs</title>
+
+    <!-- Meta -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- jQuery Mobile CDN -->
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+    <script src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+</head>
+
+<body>
+
+<!-- ================= HOME PAGE ================= -->
+<div data-role="page" id="home">
+
+    <div data-role="header">
+        <h1>PICT Clubs</h1>
+    </div>
+
+    <div data-role="content">
+        <h2>Welcome to PICT</h2>
+        <p>Explore student clubs and extracurricular activities.</p>
+
+        <!-- Navigation -->
+        <div data-role="navbar">
+            <ul>
+                <li><a href="#coding" data-transition="slide">Coding Club</a></li>
+                <li><a href="#robotics" data-transition="slide">Robotics Club</a></li>
+                <li><a href="#dance" data-transition="slide">Dance Club</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div data-role="footer">
+        <h4>© PICT Pune</h4>
+    </div>
+</div>
+
+<!-- ================= CODING CLUB ================= -->
+<div data-role="page" id="coding">
+
+    <div data-role="header">
+        <a href="#home" data-icon="back" data-transition="slide" data-direction="reverse">Back</a>
+        <h1>Coding Club</h1>
+    </div>
+
+    <div data-role="content">
+
+        <img src="coding.jpg" style="width:100%; border-radius:10px;">
+
+        <div data-role="collapsible">
+            <h3>Description</h3>
+            <p>Focuses on programming, competitive coding, and software development.</p>
+        </div>
+
+        <div data-role="collapsible">
+            <h3>Achievements</h3>
+            <ul>
+                <li>Winners of national hackathons</li>
+                <li>Top ranks in coding contests</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= ROBOTICS CLUB ================= -->
+<div data-role="page" id="robotics">
+
+    <div data-role="header">
+        <a href="#home" data-icon="back" data-transition="flip" data-direction="reverse">Back</a>
+        <h1>Robotics Club</h1>
+    </div>
+
+    <div data-role="content">
+
+        <img src="https://plus.unsplash.com/premium_photo-1680608979589-e9349ed066d5?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" style="width:50%; border-radius:10px;">
+
+        <div data-role="collapsible">
+            <h3>Description</h3>
+            <p>Builds robots, automation systems, and participates in robotics competitions.</p>
+        </div>
+
+        <div data-role="collapsible">
+            <h3>Achievements</h3>
+            <ul>
+                <li>Robocon participation</li>
+                <li>Autonomous robot projects</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================= DANCE CLUB ================= -->
+<div data-role="page" id="dance">
+
+    <div data-role="header">
+        <a href="#home" data-icon="back" data-transition="fade" data-direction="reverse">Back</a>
+        <h1>Dance Club</h1>
+    </div>
+
+    <div data-role="content">
+
+        <img src="dance.jpg" style="width:100%; border-radius:10px;">
+
+        <div data-role="collapsible">
+            <h3>Description</h3>
+            <p>Encourages students to showcase talent in various dance forms.</p>
+        </div>
+
+        <div data-role="collapsible">
+            <h3>Achievements</h3>
+            <ul>
+                <li>Winners of inter-college dance competitions</li>
+                <li>Performed at cultural fests</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

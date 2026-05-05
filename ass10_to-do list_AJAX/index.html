@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="taskinput">
+    <button type="button" onclick="addtask()" id="addtask">add</button>
+
+    <h4 id="tasklist"></h4>
+
+    <script>
+            function loadtasks()
+            {
+                let req=new XMLHttpRequest();
+                req.open("GET","/tasks");
+
+                req.onload=function()
+                {
+                    let tasks=JSON.parse(req.responseText);
+                    tasklist.innerHTML="";
+
+                    tasks.forEach((task,i) => {
+                        tasklist.innerHTML+=task +
+                        "<button onclick='deletetask("+ i +")'>delete</button>"+
+                            "<button onclick='edittask("+ i +")'>edit</button>";
+
+                    });
+
+                    
+
+                };
+                req.send();
+
+
+            }
+
+            function addtask()
+            {
+                if(!taskinput.value) return;
+               
+                let req=new XMLHttpRequest();
+                req.open('POST','/add');
+
+                req.setRequestHeader("Content-type","application/json");
+
+
+                req.onload=loadtasks;
+                req.send(JSON.stringify({task:taskinput.value}));
+
+                taskinput.value="";
+
+            }
+
+            function deletetask(i)
+            {
+                let req=new XMLHttpRequest();
+                req.open('POST','/delete');
+
+                req.setRequestHeader("Content-type","application/json");
+                req.onload=loadtasks;
+                req.send(JSON.stringify({index:i}));
+
+            }
+
+            function edittask(i)
+            {
+                let newTask=prompt("Enter new task:");
+                if(!newTask) return;
+                let request=new XMLHttpRequest();
+                request.open('POST','/edit')
+
+                request.setRequestHeader("Content-Type","application/json");
+
+                request.onload=loadtasks;
+             request.send(JSON.stringify({index:i, task:newTask}));  
+
+
+                
+                 
+
+                
+            }
+
+
+    loadtasks();
+
+
+
+    </script>
+    
+</body>
+</html>

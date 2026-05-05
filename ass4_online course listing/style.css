@@ -1,0 +1,59 @@
+body{
+    font-family: Arial;
+    margin:0;
+    background:#f4f6f9;
+}
+
+/* Header */
+header{
+    background:#007bff;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+
+/* Sections */
+section{
+    background:white;
+    margin:15px auto;
+    width:80%;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Headings */
+h2{
+    color:#007bff;
+}
+
+/* Lists */
+ul,ol{
+    padding-left:20px;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th,td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    background:#333;
+    color:white;
+    padding:10px;
+}

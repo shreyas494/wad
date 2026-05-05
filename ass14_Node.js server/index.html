@@ -1,0 +1,22 @@
+<html>
+    <head>
+        <title>ass14</title>
+    </head>
+    <body>
+        <h5 id="showdata"></h5>
+        <script >
+            let xhr=new XMLHttpRequest();
+            xhr.open('GET','/tasks');
+            xhr.onload=function()
+            {
+                let tasks=JSON.parse(xhr.responseText);
+                showdata.innerHTML="";
+                tasks.forEach((task,i) => {
+                    showdata.innerHTML+=task.name + task.email + "<br>";
+                });
+            }
+            xhr.send();
+        
+        </script>
+    </body>
+</html>

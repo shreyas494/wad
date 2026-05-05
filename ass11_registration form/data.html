@@ -1,0 +1,18 @@
+<html>
+<body>
+    <h1>users</h1>
+    <script>
+        let users=JSON.parse(localStorage.getItem("users")) || [];
+        users.forEach(u => {
+            document.write("name :"+u.name+"<br>");
+            document.write("email :"+u.email+"<br>");
+                document.write("mobile :"+u.mobile+"<br>");
+                document.write("dob :"+u.dob+"<br>");
+                document.write("city :"+u.city+"<br>");
+                    document.write("address :"+u.address+"<br><hr>");
+        })
+    
+    
+    </script>
+</body>
+</html>

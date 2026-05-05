@@ -1,0 +1,20 @@
+body{
+    text-align:center;
+}
+
+table{
+    width:50%;
+    border-collapse:collapse;
+    margin: auto;
+}
+
+img{
+    width:50px;
+}
+
+#pagination
+{
+    margin-top:20px;
+
+}
+

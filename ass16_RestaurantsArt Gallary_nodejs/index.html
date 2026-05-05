@@ -1,0 +1,38 @@
+<html>
+    <head>
+        <title>
+        </title>
+    </head>
+    <body>
+        <h4 >Welcome to art gallery</h4>
+        <h4 id="display"></h4>
+        
+        
+    </body>
+    <script>
+        let xhr=new XMLHttpRequest();
+        xhr.open('GET','gallery.json');
+
+        xhr.onload=function()
+        {
+            let gallery=JSON.parse(xhr.responseText);
+            gallery.forEach((galleryprod,i) => {
+                display.innerHTML+=
+                `   
+                   <table border="1">
+                             <tr>
+                                <td>${galleryprod.title}</td>
+                                 <td><img src="${galleryprod.filename}" width="100"></td>
+                                  <td>${galleryprod.description}</td>
+                             
+                             </tr>
+                   </table>
+                 
+                `
+            })
+
+        }
+
+        xhr.send();
+    </script>
+</html>

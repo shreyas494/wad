@@ -1,0 +1,26 @@
+body{
+    background:white;
+    font-family:Arial;
+
+}
+
+header{
+    background:orange;
+    color:white;
+    padding:10px;
+    margin:10px;
+    border-radius:15px;
+    text-align:center;
+}
+
+section{
+    background:rgb(115, 108, 108);
+    padding:10px;
+    margin:10px;
+    border-radius:15px;
+}
+
+table{
+    border: 1px solid black;
+    border-collapse:collapse;
+}

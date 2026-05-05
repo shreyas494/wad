@@ -1,0 +1,26 @@
+<html>
+    <head>
+        <title>ass15</title>
+    </head>
+
+    <body>
+        <h5 id="prodname"></h5><br>
+        
+    </body>
+
+    <script>
+        let xhr=new XMLHttpRequest();
+        xhr.open('GET','/products');
+        xhr.onload=function()
+        {
+            let products=JSON.parse(xhr.responseText);
+            products.forEach((product,i) => {
+                prodname.innerHTML+=product.name + '-' + product.price + `<img src="${product.image}" width="100">` + "<br>";
+
+             
+            });
+        }
+        xhr.send();
+    
+    </script>
+</html>
