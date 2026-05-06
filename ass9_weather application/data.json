@@ -1,6 +1,6 @@
 {
-  "mumbai": { "temp": 32, "humidity": 70, "desc": "Sunny" },
-  "delhi": { "temp": 35, "humidity": 45, "desc": "Hot" },
-  "pune": { "temp": 28, "humidity": 60, "desc": "Cloudy" },
-  "bangalore": { "temp": 25, "humidity": 80, "desc": "Rainy" }
+  "solapur":{"temp":"95", "humidity":"mid","desc":"hot"},
+  "mumbai":{"temp":"80","humidity":"high","desc":"mid"}
+
+
 }

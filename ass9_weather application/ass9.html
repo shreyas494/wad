@@ -1,60 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-</head>
-<body>
-    <div class="p-3">
-        <input type="text" class="form-control w-50 mb-2" placeholder="enter city name" id="city">
-        <button class="btn btn-primary" onclick="getweather()">submit</button>
-    </div>
+<html>
+    <body>
+        <input type="text" placeholder="enter cvity name" id="city">
+        <button onclick="getdata()">get</button>
 
-    <div class="card w-50 m-3   ">
-        <div class="card-title">
-            <h5 id="cityname"></h5>
-            <h5 id="temp"></h5>
-            <h5 id="humidity"></h5>
-            <h5 id="desc"></h5>
-        </div>
+        <p id="show"></p>
 
-    </div>
-
-    <div id="danger" class="text-danger d-none">
-        city not found
-    </div>
-    <script>
-        function getweather()
+        <script>
+        function getdata()
         {
-            const city=document.getElementById("city").value.trim().toLowerCase();
-            const xhr=new XMLHttpRequest();
-            xhr.open('GET','data.json',true);
-
-            xhr.onreadystatechange = function()
+            let city=document.getElementById("city").value;
+            let req=new XMLHttpRequest();
+            req.open("GET","data.json");
+            req.onload=function()
             {
-                if(xhr.readyState === 4 && xhr.status === 200)
-                {
-                        const data=JSON.parse(xhr.responseText);
-                        const weather=data[city];
-                        if(weather)
-                        {
-                            document.getElementById("cityname").innerText=city;
-                            document.getElementById("temp").innerText="temperature: "+weather.temp;
-                            document.getElementById("humidity").innerText="humidity: "+weather.humidity;
-                            document.getElementById("desc").innerText="description: "+weather.desc;
-                        }
-                        else{
-                            document.getElementById("danger").classList.remove("d-none");
-                        }
-                }
+                   
+                            let data=JSON.parse(req.responseText);
+
+                            if(data[city])
+                            {
+                                    let w=data[city];
+                                    let html=`
+                                    <p>${w.temp}</p>
+                                    <p>${w.humidity}</p>
+                                    <p>${w.condition}</p>
+
+                                `
+                                show.innerHTML=html;
+                            }
+                            else
+                            {
+                                    alert("city not found");
+                            }
+                    
+                    
+                    
+                
             }
-
-            xhr.send();
-
+            req.send();
+        
         }
-    </script>
-    <script src="js/bootstrap.bundle.min.js"></script>
-</body>
+           
+
+        
+        </script>
+    </body>
+
 </html>
